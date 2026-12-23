@@ -24,6 +24,7 @@
    "motscles": "Tonio Maylis sorcière",
    "annonce": "video/cubics-annonce.mp4",
    "annonceImg": "img/cubics-annonce.webp",
+   "boucleMobile": "video/cubics-boucle-mobile.mp4",
    "annonceHls": "video/ba/index.m3u8"
   }
  ],
