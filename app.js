@@ -48,7 +48,7 @@ const getState=()=>{const s=privData['e-'+me.id]||{};st={list:arr(s.list),likes:
 const saveState=()=>{privData['e-'+me.id]=JSON.parse(JSON.stringify(st));if(Date.now()-fiche.t>25000)fiche();return savePriv('e-'+me.id,st)};
 const estAdmin=()=>!!(window.Cloud&&mode==='db'&&uid&&uid===window.COCO?.admin);
 // Fiche de membre lue par l'administrateur (site public seulement)
-const fiche=seul=>{if(window.Cloud&&mode==='db'&&me){if(!seul)fiche.t=Date.now();Cloud.membre(seul)}};fiche.t=0;
+const fiche=seul=>{if(window.Cloud&&mode==='db'&&me){if(!seul)fiche.t=Date.now();try{Cloud.membre(seul)}catch{}}};fiche.t=0;
 // Signe de présence toutes les 90 secondes, seulement quand la page est affichée
 setInterval(()=>document.hidden||fiche(true),90000);document.addEventListener('visibilitychange',()=>document.hidden||fiche(true));
 // ---------- entrée ----------
