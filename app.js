@@ -39,19 +39,24 @@ const Q={};function savePriv(id,data){const copy=JSON.parse(JSON.stringify(data)
 async function delPriv(id){if(mode==='local'){try{localStorage.removeItem('cocconut:d:'+id)}catch{}return}try{await db.doc('data/users/'+uid+'/'+id).delete()}catch{}}
 let privData={},privStop;
 function loadPriv(){privData={};if(mode==='local'){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('cocconut:d:'))privData[k.slice(11)]=JSON.parse(localStorage.getItem(k))}}catch{}readPriv();return Promise.resolve(true)}
-  privStop?.();return new Promise(res=>{const t=setTimeout(()=>res(false),10000);privStop=db.collection('data/users/'+uid).onSnapshot(s=>{privData={};for(const d of s.docs)privData[d.id]=JSON.parse(JSON.stringify(d.data()));readPriv();if(!s.metadata.fromCache){clearTimeout(t);res(true)}},()=>{clearTimeout(t);res(false)})})}
+  privStop?.();
+  // Version publique : on lit d'abord sur le serveur, avec un deuxième essai, puis on écoute les changements
+  if(window.Cloud)return(async()=>{const c=db.collection('data/users/'+uid),take=s=>{privData={};for(const d of s.docs)privData[d.id]=JSON.parse(JSON.stringify(d.data()));readPriv()};for(let i=0;i<2;i++){const s=await waiter(c.get({source:'server'}).catch(()=>null),12000);if(s){take(s);privStop=c.onSnapshot(x=>{if(!x.metadata.fromCache)take(x)},()=>{});return true}}return false})();
+  return new Promise(res=>{const t=setTimeout(()=>res(false),10000);privStop=db.collection('data/users/'+uid).onSnapshot(s=>{privData={};for(const d of s.docs)privData[d.id]=JSON.parse(JSON.stringify(d.data()));readPriv();if(!s.metadata.fromCache){clearTimeout(t);res(true)}},()=>{clearTimeout(t);res(false)})})}
 function readPriv(){acc=privData.compte||{name:''};pros=Object.keys(privData).filter(k=>k.startsWith('p-')).map(k=>({...privData[k],id:k.slice(2)})).sort((a,b)=>(a.at||0)-(b.at||0));if(me){me=pros.find(p=>p.id===me.id)||me}}
 const getState=()=>{const s=privData['e-'+me.id]||{};st={list:arr(s.list),likes:s.likes||{},prog:s.prog||{}}};
 const saveState=()=>savePriv('e-'+me.id,st);
 // ---------- entrée ----------
 async function boot(){loadCatalogue();const s=ls.get('session');addEventListener('hashchange',route);addEventListener('scroll',()=>$('.top')?.classList.toggle('solid',scrollY>40),{passive:true});
-  if(s){gate('wait');if(await enter(s.mode==='guest')){const p=pros.find(x=>x.id===s.pro);if(p)return start(p,true);return who()}}gate()}
+  if(s){gate('wait');if(await enter(s.mode==='guest')){const p=pros.find(x=>x.id===s.pro);if(p)return start(p,true);return pros.length?who():editPro(null,true)}}
+  else if(window.Cloud&&ls.get('connu')){gate('wait');if(await connect())return login(false)}
+  gate()}
 function gate(k){$('#app').hidden=true;$('#layer').replaceChildren();$('#gate').hidden=false;const b=$('#gatebody');
   if(k==='wait')return b.replaceChildren(h('p',{},'Connexion à ton compte…'));if(window.Cloud)return Cloud.gate(b,k);
   b.replaceChildren(h('p',{},"Les films d'animation de Tonio, épisode par épisode."),h('button',{class:'btn pri',id:'login',onclick:()=>login(false)},'Se connecter'),h('button',{class:'btn line',onclick:()=>login(true)},'Regarder en invité'),h('small',{},k||'La connexion passe par ton compte Claude, sans nouveau mot de passe. En invité, ton profil reste sur cet appareil.'))}
 async function enter(guest){if(guest)mode='local';else{if(!await connect()||!uid)return false;mode='db'}return loadPriv()}
 async function login(guest){gate('wait');if(!await enter(guest))return gate(guest?"Ton navigateur bloque l'enregistrement.":"Impossible de joindre ton compte. Réessaie dans un instant, ou entre en invité.");ls.set('session',{mode:guest?'guest':'db'});pros.length?who():editPro(null,true)}
-function logout(){if(window.Cloud&&mode==='db')Cloud.auth.signOut();ls.set('session',null);me=null;pros=[];privStop?.();history.replaceState(null,'',' ');closeAll();gate()}
+function logout(){ls.set('session',null);me=null;pros=[];privStop?.();privStop=null;if(window.Cloud&&mode==='db')Cloud.auth.signOut();history.replaceState(null,'',' ');closeAll();gate()}
 const screen_=(...k)=>{const f=h('div',{class:'full',role:'dialog','aria-modal':'true'},...k);$('#layer').append(f);return f};
 function closeAll(){$('#layer').replaceChildren();document.body.style.overflow=''}
 const avaBox=(src,...k)=>h('span',{class:'ava'},h('img',{src:media(src)||'av/coco.webp',alt:''}),...k);
