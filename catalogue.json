@@ -21,7 +21,10 @@
    "ordre": 1,
    "creation": "Tonio Cocco",
    "technique": "Animation 3D en voxels",
-   "motscles": "Tonio Maylis sorcière"
+   "motscles": "Tonio Maylis sorcière",
+   "annonce": "video/cubics-annonce.mp4",
+   "annonceImg": "img/cubics-annonce.webp",
+   "annonceHls": "video/ba/index.m3u8"
   }
  ],
  "episodes": [
