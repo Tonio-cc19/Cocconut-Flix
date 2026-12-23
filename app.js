@@ -45,10 +45,12 @@ function loadPriv(){privData={};if(mode==='local'){try{for(let i=0;i<localStorag
   return new Promise(res=>{const t=setTimeout(()=>res(false),10000);privStop=db.collection('data/users/'+uid).onSnapshot(s=>{privData={};for(const d of s.docs)privData[d.id]=JSON.parse(JSON.stringify(d.data()));readPriv();if(!s.metadata.fromCache){clearTimeout(t);res(true)}},()=>{clearTimeout(t);res(false)})})}
 function readPriv(){acc=privData.compte||{name:''};pros=Object.keys(privData).filter(k=>k.startsWith('p-')).map(k=>({...privData[k],id:k.slice(2)})).sort((a,b)=>(a.at||0)-(b.at||0));if(me){me=pros.find(p=>p.id===me.id)||me}}
 const getState=()=>{const s=privData['e-'+me.id]||{};st={list:arr(s.list),likes:s.likes||{},prog:s.prog||{}}};
-const saveState=()=>{privData['e-'+me.id]=JSON.parse(JSON.stringify(st));return savePriv('e-'+me.id,st)};
+const saveState=()=>{privData['e-'+me.id]=JSON.parse(JSON.stringify(st));if(Date.now()-fiche.t>25000)fiche();return savePriv('e-'+me.id,st)};
 const estAdmin=()=>!!(window.Cloud&&mode==='db'&&uid&&uid===window.COCO?.admin);
 // Fiche de membre lue par l'administrateur (site public seulement)
-const fiche=()=>{if(window.Cloud&&mode==='db'&&me)Cloud.membre()};
+const fiche=seul=>{if(window.Cloud&&mode==='db'&&me){if(!seul)fiche.t=Date.now();Cloud.membre(seul)}};fiche.t=0;
+// Signe de présence toutes les 90 secondes, seulement quand la page est affichée
+setInterval(()=>document.hidden||fiche(true),90000);document.addEventListener('visibilitychange',()=>document.hidden||fiche(true));
 // ---------- entrée ----------
 async function boot(){loadCatalogue();const s=ls.get('session');addEventListener('hashchange',route);addEventListener('scroll',()=>$('.top')?.classList.toggle('solid',scrollY>40),{passive:true});
   if(s){gate('wait');if(await enter(s.mode==='guest')){const p=pros.find(x=>x.id===s.pro);if(p)return start(p,true);return pros.length?who():editPro(null,true)}}
@@ -59,7 +61,7 @@ function gate(k){$('#app').hidden=true;$('#layer').replaceChildren();$('#gate').
   b.replaceChildren(h('p',{},"Les films d'animation de Tonio, épisode par épisode."),h('button',{class:'btn pri',id:'login',onclick:()=>login(false)},'Se connecter'),h('button',{class:'btn line',onclick:()=>login(true)},'Regarder en invité'),h('small',{},k||'La connexion passe par ton compte Claude, sans nouveau mot de passe. En invité, ton profil reste sur cet appareil.'))}
 async function enter(guest){if(guest)mode='local';else{if(!await connect()||!uid)return false;mode='db'}return loadPriv()}
 async function login(guest){gate('wait');if(!await enter(guest))return gate(guest?"Ton navigateur bloque l'enregistrement.":"Impossible de joindre ton compte. Réessaie dans un instant, ou entre en invité.");ls.set('session',{mode:guest?'guest':'db'});pros.length?who():editPro(null,true)}
-function logout(){ls.set('session',null);me=null;pros=[];privStop?.();privStop=null;if(window.Cloud&&mode==='db')Cloud.auth.signOut();history.replaceState(null,'',' ');closeAll();gate()}
+function logout(){window.Cloud?.finAdmin?.();ls.set('session',null);me=null;pros=[];privStop?.();privStop=null;if(window.Cloud&&mode==='db')Cloud.auth.signOut();history.replaceState(null,'',' ');closeAll();gate()}
 const screen_=(...k)=>{const f=h('div',{class:'full',role:'dialog','aria-modal':'true'},...k);$('#layer').append(f);return f};
 function closeAll(){$('#layer').replaceChildren();document.body.style.overflow=''}
 const avaBox=(src,...k)=>h('span',{class:'ava'},h('img',{src:media(src)||'av/coco.webp',alt:''}),...k);
