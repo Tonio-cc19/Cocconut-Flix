@@ -16,7 +16,6 @@ const waiter=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]
 const A=(u,l)=>({u,l:l.map(([f,n])=>({img:'av/'+f+'.webp',name:n}))});
 const MAXAV=15; // 15 propositions maximum par animation
 const AVA=[A('Les Cubics',[['tonio','Tonio'],['maylis','Maylis'],['sorciere','La sorcière'],['grenouille-sorciere','La grenouille'],['tonio-marie','Tonio en costume'],['maylis-mariee','Maylis en mariée'],['sorciere-puissante','La sorcière de retour'],['fantome-manoir','Le fantôme du manoir'],['escargot','La sorcière-escargot'],['tonio-lanterne','Tonio à la lanterne'],['maylis-courage','Maylis en colère'],['hibou','Le hibou'],['biche','La biche'],['chef','La villageoise au bonnet'],['marchand','La marchande']]),
-  A('El Capucino',[['capu1','El Capucino'],['capu2','El Capucino méfiant'],['capu3','El Capucino surpris'],['capu4','El Capucino sur ses gardes'],['capu5','El Capucino paniqué'],['capu6','Le monstre'],['capu7','Le monstre de près'],['capu8','Le monstre qui crie'],['capu9','Le monstre penché'],['capu10','Le moine']]),
 A('Cocconut crew',[['coco','Coco'],['heroine','Nina'],['dj','DJ Pink'],['basketteur','Slam'],['astro','Astro'],['pirate','Barbe rousse'],['vampire','Vlad'],['robot','Bip'],['fantome','Bouh'],['alien','Zorg']]),
 A('Animaux',[['renard','Renard'],['panda','Panda'],['chat','Chat de nuit'],['ours','Ours'],['grenouille','Grenouille'],['dino','Dino'],['requin','Requin'],['mesange','Mésange']])];
 const LIBRE=['Cocconut crew','Animaux'];
@@ -173,3 +172,6 @@ function play(id,at){const ba=id.startsWith('ba-')&&serie(id.slice(3)),e=ba?{id,
   // Toucher l'écran affiche ou cache les commandes, sans jamais mettre en pause
   p.onclick=x=>{if(x.target.closest('button,input,select,.endc,.pan,.sk'))return;p.classList.contains('idle')?wake():cacher()};
   $('#layer').append(p);if(plein)p.requestFullscreen?.().catch(()=>{});load();v.play().catch(()=>{spin.hidden=true;wake()});wake()}
+
+// Avatar retiré du site : on affiche celui de Cocconut à la place
+addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&/\/av\/(?!coco\.)/.test(i.src))i.src='av/coco.webp'},true);
