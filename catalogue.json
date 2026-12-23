@@ -1,0 +1,102 @@
+{
+ "series": [
+  {
+   "id": "les-cubics",
+   "titre": "Les Cubics",
+   "type": "Série",
+   "annee": "2026",
+   "genres": [
+    "Aventure",
+    "Magie",
+    "Romance"
+   ],
+   "accroche": "Tonio et Maylis vivent dans un village où il se passe toujours quelque chose de magique.",
+   "synopsis": "Tonio est mineur, Maylis cultive son potager. Autour d'eux, un petit village en cubes où arrivent sans prévenir des choses magiques et complètement aléatoires.",
+   "affiche": "img/cubics-affiche.webp",
+   "fond": "img/cubics-fond.webp",
+   "logo": "img/cubics-titre.webp",
+   "boucle": "video/cubics-boucle.mp4",
+   "une": true,
+   "statut": "enligne",
+   "ordre": 1,
+   "creation": "Tonio Cocco",
+   "technique": "Animation 3D en voxels",
+   "persos": [
+    {
+     "img": "av/tonio.webp",
+     "nom": "Tonio",
+     "role": "Mineur du village. Il cherche un diamant pour avouer ses sentiments."
+    },
+    {
+     "img": "av/maylis.webp",
+     "nom": "Maylis",
+     "role": "Elle fait pousser les plus beaux légumes du village."
+    },
+    {
+     "img": "av/sorciere.webp",
+     "nom": "La sorcière",
+     "role": "Elle collectionne les ingrédients rares, surtout les cœurs amoureux."
+    },
+    {
+     "img": "av/grenouille-sorciere.webp",
+     "nom": "La grenouille",
+     "role": "Elle garde un drôle de chapeau. Croâ ?!"
+    },
+    {
+     "img": "av/fantome-manoir.webp",
+     "nom": "Le fantôme du manoir",
+     "role": "Il hante le couloir aux tableaux et sait où se cache la sorcière."
+    },
+    {
+     "img": "av/hibou.webp",
+     "nom": "Le hibou",
+     "role": "Il surveille la forêt, la nuit."
+    },
+    {
+     "img": "av/biche.webp",
+     "nom": "La biche",
+     "role": "Elle vit au milieu des grands arbres."
+    }
+   ]
+  }
+ ],
+ "episodes": [
+  {
+   "id": "cubics-s1e1",
+   "serie": "les-cubics",
+   "saison": 1,
+   "n": 1,
+   "titre": "Cœur de diamant",
+   "synopsis": "Tonio et Maylis s'aiment en secret. Un soir, il part chercher un diamant dans la forêt et ne revient pas. Le lendemain, Maylis suit une piste de cristaux violets…",
+   "duree": 203,
+   "statut": "enligne",
+   "vignette": "img/cubics-e1.webp",
+   "sources": [
+    {
+     "src": "video/cubics-e1-av1.mp4",
+     "type": "video/mp4; codecs=\"av01.0.08M.08\""
+    }
+   ],
+   "video": "video/cubics-e1.mp4"
+  },
+  {
+   "id": "cubics-s1e2",
+   "serie": "les-cubics",
+   "saison": 1,
+   "n": 2,
+   "titre": "La nuit sans fin",
+   "synopsis": "La sorcière est de retour, plus puissante que jamais : la nuit ne finit plus et la pluie ne s'arrête pas. Tonio et Maylis partent l'affronter dans son manoir hanté, entre bibliothèque furieuse et araignée-horloge.",
+   "statut": "enligne",
+   "vignette": "img/cubics-e2.webp",
+   "duree": 266,
+   "sources": [
+    {
+     "src": "video/cubics-e2-av1.mp4",
+     "type": "video/mp4; codecs=\"av01.0.08M.08\""
+    }
+   ],
+   "video": "video/cubics-e2.mp4"
+  }
+ ],
+ "avatars": []
+}
