@@ -8,3 +8,7 @@ const Cloud={auth:null,db:null,_p:null,
   remove(){ask('Supprimer ton compte ?','Ton adresse, tes profils, ta liste et ta progression seront effacés définitivement.','Supprimer mon compte',async()=>{const u=this.auth.currentUser;try{const age=Date.now()-new Date(u.metadata.lastSignInTime);if(age>240000)throw{code:'auth/requires-recent-login'};const q=await this.db.collection('data/users/'+u.uid).get();for(const d of q.docs)await d.ref.delete();await u.delete();ls.set('connu',null);ls.set('mail',null);logout();toast('Ton compte est supprimé')}catch(e){toast(this.msg(e))}})}
 };
 window.Cloud=Cloud;
+
+// Mise à jour automatique : si une version plus récente est en ligne, la page se recharge (jamais pendant une lecture ou une saisie)
+const maj=async()=>{try{const v=(await(await fetch('version.json?'+Date.now(),{cache:'no-store'})).json()).v,ici=document.documentElement.dataset.v;if(!v||v===ici||sessionStorage.getItem('maj')===v)return;if(document.querySelector('.play,.dlg')||[...document.querySelectorAll('input')].some(i=>i.value&&i.type!=='range'&&i.id!=='mail'))return;await fetch(location.pathname,{cache:'reload'});sessionStorage.setItem('maj',v);location.reload()}catch{}};
+addEventListener('load',maj);document.addEventListener('visibilitychange',()=>document.hidden||maj());
