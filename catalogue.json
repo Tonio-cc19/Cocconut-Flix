@@ -100,6 +100,21 @@
    "stHaut": 0.14,
    "le": "2026-12-23T20:30:00+01:00",
    "hls": "video/e2/index.m3u8"
+  },
+  {
+   "id": "cubics-s1e3",
+   "serie": "les-cubics",
+   "saison": 1,
+   "n": 3,
+   "titre": "La poule qui pondait n'importe quoi",
+   "synopsis": "Gédéon voulait juste quatre œufs. Sa poule Josiane lui pond une botte, puis une enclume, puis à peu près n'importe quoi. Tout le village fait la queue pour passer commande… jusqu'au jour où Josiane ferme boutique.",
+   "statut": "enligne",
+   "vignette": "img/cubics-e3.webp",
+   "duree": 180,
+   "video": "video/cubics-e3.mp4",
+   "st": "video/st/e3.vtt",
+   "le": "2026-12-24T22:12:46+01:00",
+   "hls": "video/e3/index.m3u8"
   }
  ],
  "avatars": []
