@@ -100,3 +100,4 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:30px var(--g) 40
 .pc .bst.on{color:var(--pink)}.pst section{align-content:start}.lst{display:grid;gap:6px}.lst h3{font-size:16px;margin:14px 0 4px;color:var(--mute)}.ost{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 12px;border-radius:12px;font-size:17px;font-weight:600;text-align:left}.ost i{width:24px;height:24px;color:var(--pink);display:grid}.ost:hover{background:#fbf3f712}.ost.on{background:#fbf3f71c}.tst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tst button{text-align:center;display:grid;place-items:center;min-height:48px;border-radius:12px;background:#fbf3f714;font-weight:600}.tst .on{background:var(--pink);color:var(--dark)}
 @media(max-width:480px){.pc .vol{display:none}}
 .play{grid-template:minmax(0,1fr)/minmax(0,1fr)}.play video{min-height:0}
+@media(max-width:350px){.pc .bep span{display:none}}
