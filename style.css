@@ -101,3 +101,4 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:30px var(--g) 40
 @media(max-width:480px){.pc .vol{display:none}}
 .play{grid-template:minmax(0,1fr)/minmax(0,1fr)}.play video{min-height:0}
 @media(max-width:350px){.pc .bep span{display:none}}
+.note{margin-top:22px;max-width:62ch;padding:20px 22px;border-radius:16px;background:#fbf3f70d;box-shadow:inset 0 0 0 1.5px #fbf3f71f;display:grid;gap:11px}.note h3{font-size:19px;color:var(--pink)}.note p{font-size:16px;line-height:1.55;color:#ece2f0}.note b{font-size:15px;color:var(--mute);font-weight:600}
