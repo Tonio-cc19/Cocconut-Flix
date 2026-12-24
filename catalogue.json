@@ -29,19 +29,19 @@
    "annonceHls": "video/ba/index.m3u8"
   },
   {
-   "id": "el-capucino",
-   "titre": "El Capucino et le Gloomy Mansion",
+   "id": "el-cappuccino",
+   "titre": "El Cappuccino et le Gloomy Mansion",
    "type": "Court métrage",
    "genres": [
     "Comédie",
     "Frissons"
    ],
    "accroche": "Un manoir lugubre, des monstres pas très normaux, et un gars à lunettes qui n'a rien demandé.",
-   "synopsis": "El Capucino se retrouve dans le Gloomy Mansion, un manoir lugubre rempli de portes et de monstres pas très normaux. Pour en sortir, il va devoir choisir à qui faire confiance.",
-   "affiche": "img/capucino-affiche.webp",
+   "synopsis": "El Cappuccino se retrouve dans le Gloomy Mansion, un manoir lugubre rempli de portes et de monstres pas très normaux. Pour en sortir, il va devoir choisir à qui faire confiance.",
+   "affiche": "img/cappuccino-affiche.webp",
    "titreSurAffiche": true,
    "fond": "img/capucino-fond.webp",
-   "logo": "img/capucino-titre.webp",
+   "logo": "img/cappuccino-titre.webp",
    "annonce": "video/capucino-extrait.mp4",
    "annonceImg": "img/capucino-extrait.webp",
    "annonceNom": "Extrait",
@@ -49,7 +49,7 @@
    "ordre": 2,
    "creation": "Tonio Cocco",
    "technique": "Animation 3D",
-   "motscles": "manoir monstre horreur film capucino",
+   "motscles": "manoir monstre horreur film cappuccino capucino",
    "annonceSt": "video/st/capucino.vtt",
    "annonceHls": "video/capucino/index.m3u8"
   }
