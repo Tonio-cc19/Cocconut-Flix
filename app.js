@@ -49,7 +49,7 @@ const getState=()=>{const s=privData['e-'+me.id]||{};const an=k=>k==='el-capucin
 const saveState=()=>{privData['e-'+me.id]=JSON.parse(JSON.stringify(st));clearTimeout(fiche.w);if(Date.now()-fiche.t>25000)fiche();else fiche.w=setTimeout(()=>fiche(),4000);return savePriv('e-'+me.id,st)};
 const estAdmin=()=>!!(window.Cloud&&mode==='db'&&uid&&uid===window.COCO?.admin);
 // Fiche de membre lue par l'administrateur (site public seulement)
-const fiche=seul=>{if(window.Cloud&&mode==='db'&&me){if(!seul)fiche.t=Date.now();try{Cloud.membre(seul)}catch{}}};fiche.t=0;
+const fiche=seul=>{if(window.Cloud&&me){if(!seul)fiche.t=Date.now();try{mode==='db'?Cloud.membre(seul):Cloud.invite()}catch{}}};fiche.t=0;
 // Signe de présence toutes les 90 secondes, seulement quand la page est affichée
 setInterval(()=>document.hidden||fiche(true),90000);document.addEventListener('visibilitychange',()=>document.hidden||fiche(true));
 // ---------- entrée ----------
@@ -90,7 +90,7 @@ addEventListener('load',sonInit);
 addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b||b.closest('.play')||b.disabled)return;son(/^(Fermer|Retour|Annuler)/.test(b.getAttribute('aria-label')||b.textContent)?'retour':'toc')},true);
 // ---------- navigation ----------
 let view='',q='';
-function start(p,quiet){me=p;getState();ls.set('session',{mode:mode==='local'?'guest':'db',pro:p.id});closeAll();$('#gate').hidden=true;$('#app').hidden=false;view='';fiche();route();scrollTo(0,0);if(!quiet)splash();if(window.Cloud&&mode==='db'&&!estAdmin()&&!ls.get('info1'))setTimeout(()=>{ls.set('info1',1);toast("À savoir : Tonio peut voir ton avatar et si tu as regardé un extrait.",9000)},3500)}
+function start(p,quiet){me=p;getState();ls.set('session',{mode:mode==='local'?'guest':'db',pro:p.id});closeAll();$('#gate').hidden=true;$('#app').hidden=false;view='';fiche();route();scrollTo(0,0);if(!quiet)splash();if(window.Cloud&&!estAdmin()&&!ls.get('info1'))setTimeout(()=>{ls.set('info1',1);toast("À savoir : Tonio peut voir ton nom de profil, ton avatar et si tu as regardé un extrait.",9000)},3500)}
 // Animation du logo : la noix rebondit, se fissure puis éclate (images 3D dans img/noix)
 let NX;const noixInit=()=>NX??=(async()=>{const v='?v='+(document.documentElement.dataset.v||''),j=await(await fetch('img/noix/n.json'+v)).json(),im=await Promise.all(['a','b','c'].map(async n=>{const i=new Image;i.src='img/noix/'+n+'.webp'+v;await i.decode();return i}));NX.ok={...j,im};return NX.ok})().catch(()=>{});
 addEventListener('load',()=>setTimeout(noixInit,300));
