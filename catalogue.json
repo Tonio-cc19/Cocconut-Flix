@@ -26,6 +26,12 @@
    "annonceImg": "img/cubics-annonce.webp",
    "boucleMobile": "video/cubics-boucle-mobile.mp4",
    "annonceSt": "video/st/annonce.vtt",
+   "note": [
+    "Les Cubics, c'est le tout premier film d'animation que j'ai créé pour cette plateforme.",
+    "On ne va pas se mentir, l'histoire n'a pas vraiment de sens. Le but, c'était surtout de tester ce que Claude est capable de faire en animation 3D.",
+    "J'ai donc surtout travaillé le graphisme et ajouté les voix, et c'est ce qui m'a pris le plus de temps. Pour le script, je suis resté sur quelque chose d'assez simple, histoire de faire un premier jet. Une sorcière, un diamant, une grenouille : ça suffisait largement."
+   ],
+   "noteDe": "Tonio Cocco",
    "annonceHls": "video/ba/index.m3u8"
   },
   {
