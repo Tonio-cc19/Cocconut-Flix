@@ -25,6 +25,7 @@
    "annonce": "video/cubics-annonce.mp4",
    "annonceImg": "img/cubics-annonce.webp",
    "boucleMobile": "video/cubics-boucle-mobile.mp4",
+   "annonceSt": "video/st/annonce.vtt",
    "annonceHls": "video/ba/index.m3u8"
   },
   {
@@ -49,6 +50,7 @@
    "creation": "Tonio Cocco",
    "technique": "Animation 3D",
    "motscles": "manoir monstre horreur film capucino",
+   "annonceSt": "video/st/capucino.vtt",
    "annonceHls": "video/capucino/index.m3u8"
   }
  ],
@@ -64,6 +66,8 @@
    "statut": "enligne",
    "vignette": "img/cubics-e1.webp",
    "video": "video/cubics-e1.mp4",
+   "st": "video/st/e1.vtt",
+   "stHaut": 0.14,
    "hls": "video/e1/index.m3u8"
   },
   {
@@ -77,6 +81,8 @@
    "vignette": "img/cubics-e2.webp",
    "duree": 266,
    "video": "video/cubics-e2.mp4",
+   "st": "video/st/e2.vtt",
+   "stHaut": 0.14,
    "hls": "video/e2/index.m3u8"
   }
  ],
