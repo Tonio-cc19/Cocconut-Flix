@@ -80,14 +80,18 @@ function cropper(src,size,done){const im=new Image,cv=h('canvas',{class:'crop',w
   cv.onpointerdown=e=>{d=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!d)return;const k=480/cv.clientWidth;ox+=(e.clientX-d[0])*k;oy+=(e.clientY-d[1])*k;d=[e.clientX,e.clientY];paint()};cv.onpointerup=cv.onpointercancel=()=>d=null;
   const box=h('div',{class:'dlg'},h('div',{},h('h2',{},'Cadre le visage'),h('p',{class:'hint'},"Glisse l'image et règle le zoom."),cv,z,h('div',{class:'acts'},h('button',{class:'btn pri',onclick:()=>{const o=h('canvas',{width:size,height:size});o.getContext('2d').drawImage(cv,0,0,size,size);o.toBlob(b=>{box.remove();b?done(b):toast('Le recadrage a échoué.')},'image/jpeg',.88)}},'Valider'),h('button',{class:'btn line',onclick:()=>box.remove()},'Annuler'))));$('#layer').append(box)}
 // ---------- bruitages noix de coco ----------
-const SONS=['intro','toc','retour','lecture','ajout','retrait'],sonB={};let sonC,sonP,sonT,sonS;
+const TOCS=['toc1','toc2','toc3','toc4','toc5'];let tocI=-1,tocT=0,tocG=1;
+const SONS=['intro',...TOCS,'retour','lecture','ajout','retrait'],sonB={};let sonC,sonP,sonT,sonS;
 const sonOn=()=>ls.get('sons')!==false;
 function sonInit(){if(sonC)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;sonC=new A;for(const n of SONS)fetch('sons/'+n+'.mp3?v='+(document.documentElement.dataset.v||'')).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((o,k)=>sonC.decodeAudioData(b,o,k))).then(b=>sonB[n]=b).catch(()=>{})}
 // Un seul bruit par geste : le dernier demandé l'emporte
-function son(n){if(!sonOn())return;sonInit();if(!sonC)return;clearTimeout(sonS);if(sonC.state!=='running')sonC.resume().catch(()=>{});sonP=n;clearTimeout(sonT);const t0=performance.now();
-  const f=()=>{const b=sonB[sonP];if(!b||sonC.state!=='running'){if(performance.now()-t0<(sonP==='intro'?250:180))sonT=setTimeout(f,15);return}const o=sonC.createBufferSource();o.buffer=b;o.connect(sonC.destination);o.start(0,sonP==='intro'?Math.min(.28,(performance.now()-t0)/1000):0);clearTimeout(sonS);sonS=setTimeout(()=>sonC.suspend().catch(()=>{}),4000)};sonT=setTimeout(f,0)}
+function son(n){if(!sonOn())return;
+  // Le « toc » change à chaque fois, et s'adoucit quand on touche beaucoup de boutons d'affilée
+  if(n==='toc'||n==='retour'){const t=Date.now();tocG=t-tocT<2500?Math.max(.22,tocG*.7):1;tocT=t;if(n==='toc'){tocI=(tocI+1+Math.floor(Math.random()*(TOCS.length-1)))%TOCS.length;n=TOCS[tocI]}}
+  sonInit();if(!sonC)return;clearTimeout(sonS);if(sonC.state!=='running')sonC.resume().catch(()=>{});sonP=n;clearTimeout(sonT);const t0=performance.now();
+  const f=()=>{const b=sonB[sonP];if(!b||sonC.state!=='running'){if(performance.now()-t0<(sonP==='intro'?250:180))sonT=setTimeout(f,15);return}const o=sonC.createBufferSource();o.buffer=b;const v=sonC.createGain();v.gain.value=/^(toc|retour)/.test(sonP)?tocG:1;o.connect(v);v.connect(sonC.destination);o.start(0,sonP==='intro'?Math.min(.28,(performance.now()-t0)/1000):0);clearTimeout(sonS);sonS=setTimeout(()=>sonC.suspend().catch(()=>{}),4000)};sonT=setTimeout(f,0)}
 addEventListener('load',sonInit);
-addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b||b.closest('.play')||b.disabled)return;son(/^(Fermer|Retour|Annuler)/.test(b.getAttribute('aria-label')||b.textContent)?'retour':'toc')},true);
+addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b||b.closest('.play')||b.disabled)return;if(/^(Fermer|Retour|Annuler)/.test(b.getAttribute('aria-label')||b.textContent))son('retour');else if(b.matches('.tabs button,.top button,.poster,.wide,.pro,.btn.pri,.hero .btn,.av .btn')&&!b.closest('.menu'))son('toc')},true);
 // ---------- navigation ----------
 let view='',q='';
 function start(p,quiet){me=p;getState();ls.set('session',{mode:mode==='local'?'guest':'db',pro:p.id});closeAll();$('#gate').hidden=true;$('#app').hidden=false;view='';fiche();route();scrollTo(0,0);if(!quiet)splash();if(window.Cloud&&!estAdmin()&&!ls.get('info1'))setTimeout(()=>{ls.set('info1',1);toast("À savoir : Tonio peut voir ton nom de profil, ton avatar et si tu as regardé un extrait.",9000)},3500)}
