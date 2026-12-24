@@ -32,6 +32,7 @@
     "J'ai donc surtout travaillé le graphisme et ajouté les voix, et c'est ce qui m'a pris le plus de temps. Pour le script, je suis resté sur quelque chose d'assez simple, histoire de faire un premier jet. Une sorcière, un diamant, une grenouille : ça suffisait largement."
    ],
    "noteDe": "Tonio Cocco",
+   "annonceLe": "2026-12-23T23:40:00+01:00",
    "annonceHls": "video/ba/index.m3u8"
   },
   {
@@ -63,6 +64,7 @@
     "J'ai décidé d'en faire un remake en film d'animation, en reprenant chaque pièce du manoir, mais sur un ton humoristique. Cette fois, c'est le personnage qui fait les mauvais choix à votre place."
    ],
    "noteDe": "Tonio Cocco",
+   "annonceLe": "2026-12-24T00:06:00+01:00",
    "annonceHls": "video/cappuccino/index.m3u8"
   }
  ],
@@ -80,6 +82,7 @@
    "video": "video/cubics-e1.mp4",
    "st": "video/st/e1.vtt",
    "stHaut": 0.14,
+   "le": "2026-12-23T19:00:00+01:00",
    "hls": "video/e1/index.m3u8"
   },
   {
@@ -95,6 +98,7 @@
    "video": "video/cubics-e2.mp4",
    "st": "video/st/e2.vtt",
    "stHaut": 0.14,
+   "le": "2026-12-23T20:30:00+01:00",
    "hls": "video/e2/index.m3u8"
   }
  ],
