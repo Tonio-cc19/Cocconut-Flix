@@ -42,7 +42,7 @@
    "titreSurAffiche": true,
    "fond": "img/capucino-fond.webp",
    "logo": "img/cappuccino-titre.webp",
-   "annonce": "video/capucino-extrait.mp4",
+   "annonce": "video/cappuccino-extrait.mp4",
    "annonceImg": "img/capucino-extrait.webp",
    "annonceNom": "Extrait",
    "statut": "bientot",
@@ -51,7 +51,7 @@
    "technique": "Animation 3D",
    "motscles": "manoir monstre horreur film cappuccino capucino",
    "annonceSt": "video/st/capucino.vtt",
-   "annonceHls": "video/capucino/index.m3u8"
+   "annonceHls": "video/cappuccino/index.m3u8"
   }
  ],
  "episodes": [
