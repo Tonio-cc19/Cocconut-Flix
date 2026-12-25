@@ -83,17 +83,13 @@
    "titreSurAffiche": true,
    "fond": "img/kizuna-fond.webp",
    "logo": "img/kizuna-titre.webp",
-   "annonce": "video/kizuna-annonce.mp4",
-   "annonceImg": "img/kizuna-annonce.webp",
-   "annonceSt": "video/st/kizuna.vtt",
-   "annonceLe": "2026-12-25T04:54:00+01:00",
    "statut": "bientot",
    "ordre": 3,
    "creation": "Tonio Cocco",
    "technique": "Animation 2D",
    "motscles": "foot football manga anime cocco team toto momo yaya may liku alix benji zader loukass alio",
    "cadre": "29%",
-   "annonceHls": "video/kizuna/index.m3u8"
+   "ajout": "2026-12-25T04:54:00+01:00"
   }
  ],
  "episodes": [
