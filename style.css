@@ -162,3 +162,5 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:30px var(--g) 40
 
 .btn.sec{background:var(--aqua);color:var(--dark)}.btn.sec:hover{background:#9beee4}.duo{display:grid;gap:16px;max-width:460px}.duo .wide{width:100%}@media(min-width:700px){.duo{grid-template-columns:1fr 1fr;max-width:900px}.duo:has(>:only-child){grid-template-columns:1fr;max-width:460px}}
 .pl.coin{place-items:end start!important;align-items:end;justify-content:start;padding:10px}.pl.coin i{transform:scale(.8);transform-origin:0 100%}
+.track .poster{width:clamp(172px,46vw,250px)}
+.poster{padding-bottom:32px}.poster .nv{left:auto;right:8px;top:8px;bottom:auto;transform:translateZ(1px)}.poster .ft{left:2px;right:2px;bottom:-28px;transform:none;justify-content:flex-start;gap:12px;font-weight:600;color:#f0e4f0}.poster .im::after{display:none}.poster .tl{top:5%}
