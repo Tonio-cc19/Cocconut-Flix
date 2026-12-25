@@ -87,14 +87,14 @@
    "technique": "Animation 2D",
    "motscles": "foot football manga anime cocco team toto momo yaya may liku alix benji zader loukass alio",
    "cadre": "29%",
-   "annonce": "video/kizuna-ba.mp4",
+   "annonce": "video/kizuna-ba-v3.mp4",
    "annonceImg": "img/kizuna-ba.webp",
    "annonceSt": "video/st/kizuna.vtt",
    "annonceLe": "2026-12-25T05:52:00+01:00",
    "boucle": "video/kizuna-boucle.mp4",
    "boucleMobile": "video/kizuna-boucle-mobile.mp4",
    "cadreBoucle": "46%",
-   "annonceHls": "video/kizuna-ba/index.m3u8"
+   "annonceHls": "video/kizuna-ba-v3/index.m3u8"
   }
  ],
  "episodes": [
