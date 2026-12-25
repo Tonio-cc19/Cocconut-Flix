@@ -117,7 +117,7 @@
    "st": "video/st/e1.vtt",
    "stHaut": 0.14,
    "le": "2026-12-23T19:00:00+01:00",
-   "hls": "video/e1/index.m3u8"
+   "hls": "https://tonio-cc19.github.io/cocconut-videos/e1/index.m3u8"
   },
   {
    "id": "cubics-s1e2",
@@ -133,7 +133,7 @@
    "st": "video/st/e2.vtt",
    "stHaut": 0.14,
    "le": "2026-12-23T20:30:00+01:00",
-   "hls": "video/e2/index.m3u8"
+   "hls": "https://tonio-cc19.github.io/cocconut-videos/e2/index.m3u8"
   },
   {
    "id": "cubics-s1e3",
@@ -148,7 +148,7 @@
    "video": "video/cubics-e3.mp4",
    "st": "video/st/e3.vtt",
    "le": "2026-12-24T22:12:46+01:00",
-   "hls": "video/e3/index.m3u8"
+   "hls": "https://tonio-cc19.github.io/cocconut-videos/e3/index.m3u8"
   },
   {
    "id": "el-cappuccino-film",
@@ -163,7 +163,7 @@
    "video": "video/cappuccino-film.mp4",
    "st": "video/st/cappuccino.vtt",
    "le": "2026-12-25T06:57:00+01:00",
-   "hls": "video/cappuccino-film/index.m3u8"
+   "hls": "https://tonio-cc19.github.io/cocconut-videos/cappuccino-film/index.m3u8"
   }
  ],
  "avatars": []
