@@ -66,6 +66,31 @@
    "noteDe": "Tonio Cocco",
    "annonceLe": "2026-12-24T00:06:00+01:00",
    "annonceHls": "video/cappuccino/index.m3u8"
+  },
+  {
+   "id": "kizuna",
+   "titre": "KIZUNA : Cocco's Team",
+   "type": "Série",
+   "genres": [
+    "Sport",
+    "Animé"
+   ],
+   "accroche": "Dix potes, dix caractères, un ballon. Ils ne jouent pas pour la gloire, ils jouent ensemble.",
+   "synopsis": "Ils sont dix, tous différents, et ils avaient laissé le foot de côté. Il a suffi de deux chaises et d'un ballon pour que tout reparte : les fous rires, les ratés et les exploits. Une série animée style manga, inspirée de vraies séances de foot entre potes. « Kizuna » (絆) veut dire « le lien » en japonais.",
+   "affiche": "img/kizuna-affiche.webp",
+   "titreSurAffiche": true,
+   "fond": "img/kizuna-fond.webp",
+   "logo": "img/kizuna-titre.webp",
+   "annonce": "video/kizuna-annonce.mp4",
+   "annonceImg": "img/kizuna-annonce.webp",
+   "annonceSt": "video/st/kizuna.vtt",
+   "annonceLe": "2026-12-25T04:54:00+01:00",
+   "statut": "bientot",
+   "ordre": 3,
+   "creation": "Tonio Cocco",
+   "technique": "Animation 2D, style manga",
+   "motscles": "foot football manga anime cocco team toto momo yaya may liku alix benji zader loukass alio",
+   "annonceHls": "video/kizuna/index.m3u8"
   }
  ],
  "episodes": [
