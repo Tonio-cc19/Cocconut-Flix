@@ -154,3 +154,4 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:30px var(--g) 40
 .pans{position:relative;z-index:0;isolation:isolate}.mur>h1{z-index:5;transform:translateZ(0)}
 @media(max-width:799px){.choisi .pan:not(.on) .tlogo{max-height:min(8svh,66px)}}
 @media(min-width:800px){.pan::before{inset:0 -4px;border-width:0 6px}}
+.vue video{object-position:var(--v) 34%}@media(min-width:800px){.vue video{object-position:var(--v) 50%}}

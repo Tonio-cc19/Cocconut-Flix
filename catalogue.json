@@ -93,6 +93,9 @@
    "annonceImg": "img/kizuna-ba.webp",
    "annonceSt": "video/st/kizuna.vtt",
    "annonceLe": "2026-12-25T05:52:00+01:00",
+   "boucle": "video/kizuna-boucle.mp4",
+   "boucleMobile": "video/kizuna-boucle-mobile.mp4",
+   "cadreBoucle": "46%",
    "annonceHls": "video/kizuna-ba/index.m3u8"
   }
  ],
