@@ -16,6 +16,7 @@ const waiter=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]
 const A=(u,l)=>({u,l:l.map(([f,n])=>({img:'av/'+f+'.webp',name:n}))});
 const MAXAV=15; // 15 propositions maximum par animation
 const AVA=[A('Les Cubics',[['tonio','Tonio'],['maylis','Maylis'],['josiane','Josiane la poule'],['gedeon','Gédéon'],['sorciere','La sorcière'],['poussin','Le poussin'],['grenouille-sorciere','La grenouille'],['maire','Monsieur le maire'],['fillette','La fillette rousse'],['meme','La mémé aux œufs'],['tonio-marie','Tonio en costume'],['maylis-mariee','Maylis en mariée'],['fantome-manoir','Le fantôme du manoir'],['escargot','La sorcière-escargot'],['hibou','Le hibou']]),
+A('El Cappuccino',[['cappuccino','El Cappuccino'],['cordon','Cordon'],['ombilique','Ombilique'],['femme-grenier','La Femme du Grenier'],['phobe','Phobe'],['figure','La Figure'],['spectre','Le Spectre'],['bebe','Le Bébé']]),
 A('Cocconut crew',[['coco','Coco'],['heroine','Nina'],['dj','DJ Pink'],['basketteur','Slam'],['astro','Astro'],['pirate','Barbe rousse'],['vampire','Vlad'],['robot','Bip'],['fantome','Bouh'],['alien','Zorg']]),
 A('Animaux',[['renard','Renard'],['panda','Panda'],['chat','Chat de nuit'],['ours','Ours'],['grenouille','Grenouille'],['dino','Dino'],['requin','Requin'],['mesange','Mésange']])];
 const LIBRE=['Cocconut crew','Animaux'];
