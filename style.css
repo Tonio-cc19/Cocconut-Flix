@@ -161,3 +161,4 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:30px var(--g) 40
 .qba img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}@media(max-width:699px){.qba .acts .btn{flex:1 1 100%}}
 
 .btn.sec{background:var(--aqua);color:var(--dark)}.btn.sec:hover{background:#9beee4}.duo{display:grid;gap:16px;max-width:460px}.duo .wide{width:100%}@media(min-width:700px){.duo{grid-template-columns:1fr 1fr;max-width:900px}.duo:has(>:only-child){grid-template-columns:1fr;max-width:460px}}
+.pl.coin{place-items:end start!important;align-items:end;justify-content:start;padding:10px}.pl.coin i{transform:scale(.8);transform-origin:0 100%}
