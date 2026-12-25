@@ -46,28 +46,26 @@
    ],
    "accroche": "Un manoir lugubre, des monstres pas très normaux, et un gars à lunettes qui n'a rien demandé.",
    "synopsis": "El Cappuccino se retrouve dans le Gloomy Mansion, un manoir lugubre rempli de portes et de monstres pas très normaux. Pour en sortir, il va devoir choisir à qui faire confiance.",
-   "affiche": "img/cappuccino-affiche.webp",
+   "affiche": "img/cappuccino-jaquette.webp",
    "titreSurAffiche": true,
-   "fond": "img/capucino-fond.webp",
+   "fond": "img/cappuccino-fond.webp",
    "logo": "img/cappuccino-titre.webp",
-   "annonce": "video/cappuccino-extrait.mp4",
-   "annonceImg": "img/capucino-extrait.webp",
-   "annonceNom": "Extrait",
-   "statut": "bientot",
+   "statut": "enligne",
    "ordre": 2,
    "creation": "Tonio Cocco",
    "technique": "Animation 3D",
    "motscles": "manoir monstre horreur film cappuccino capucino",
-   "annonceSt": "video/st/capucino.vtt",
    "note": [
     "Pour l'anecdote, à la base, le film est parti d'un jeu : le Gloomy Mansion, que j'ai réalisé entièrement à la main sur Figma.",
     "Le principe : on explorait un manoir, on prenait des décisions, et selon ses choix on gagnait… ou on perdait. (Souvent, on perdait.)",
     "J'ai décidé d'en faire un remake en film d'animation, en reprenant chaque pièce du manoir, mais sur un ton humoristique. Cette fois, c'est le personnage qui fait les mauvais choix à votre place."
    ],
    "noteDe": "Tonio Cocco",
-   "annonceLe": "2026-12-24T00:06:00+01:00",
-   "annonceHls": "video/cappuccino/index.m3u8",
-   "cadre": "30%"
+   "cadre": "51%",
+   "annee": "2026",
+   "cadreBoucle": "50%",
+   "boucle": "video/cappuccino-boucle.mp4",
+   "boucleMobile": "video/cappuccino-boucle-mobile.mp4"
   },
   {
    "id": "kizuna",
@@ -146,6 +144,21 @@
    "st": "video/st/e3.vtt",
    "le": "2026-12-24T22:12:46+01:00",
    "hls": "video/e3/index.m3u8"
+  },
+  {
+   "id": "el-cappuccino-film",
+   "serie": "el-cappuccino",
+   "saison": 1,
+   "n": 1,
+   "titre": "El Cappuccino",
+   "synopsis": "Scooter en panne, 2 % de batterie et la pluie qui tombe : El Cappuccino pousse la porte d'un manoir, juste pour une prise. Grenier, bibliothèque, cabanon, cuisine… chaque pièce a son monstre, et chacun a ses petits problèmes.",
+   "duree": 904,
+   "statut": "enligne",
+   "vignette": "img/cappuccino-film.webp",
+   "video": "video/cappuccino-film.mp4",
+   "st": "video/st/cappuccino.vtt",
+   "le": "2026-12-25T06:57:00+01:00",
+   "hls": "video/cappuccino-film/index.m3u8"
   }
  ],
  "avatars": []
