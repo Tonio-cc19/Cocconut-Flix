@@ -159,3 +159,5 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:30px var(--g) 40
 /* Fin de vidéo : bouton qui se remplit avant de lancer la suite */
 .btn>span{display:inline-flex;align-items:center;gap:10px;position:relative;z-index:1}.btn.auto{position:relative;overflow:hidden}.btn.auto::before{content:"";position:absolute;inset:0;background:var(--peach);transform-origin:0 50%;transform:scaleX(0);animation:rempl 8s linear forwards}@keyframes rempl{to{transform:scaleX(1)}}.dec{color:var(--mute);font-size:15px}
 .qba img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}@media(max-width:699px){.qba .acts .btn{flex:1 1 100%}}
+
+.btn.sec{background:var(--aqua);color:var(--dark)}.btn.sec:hover{background:#9beee4}.duo{display:grid;gap:16px;max-width:460px}.duo .wide{width:100%}@media(min-width:700px){.duo{grid-template-columns:1fr 1fr;max-width:900px}.duo:has(>:only-child){grid-template-columns:1fr;max-width:460px}}
