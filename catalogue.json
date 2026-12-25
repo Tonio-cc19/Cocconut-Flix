@@ -10,8 +10,8 @@
     "Magie",
     "Romance"
    ],
-   "accroche": "Tonio et Maylis vivent dans un village où il se passe toujours quelque chose de magique.",
-   "synopsis": "Tonio est mineur, Maylis cultive son potager. Autour d'eux, un petit village en cubes où arrivent sans prévenir des choses magiques et complètement aléatoires.",
+   "accroche": "Un petit village tranquille, des habitants tout à fait normaux… et des choses qui le sont beaucoup moins.",
+   "synopsis": "Dans ce petit village en cubes, il arrive vraiment n'importe quoi, et à n'importe qui. Une sorcière vexée, une poule qui pond des enclumes, un fantôme trop poli… Tonio, Maylis, Gédéon, le maire et les autres font comme ils peuvent.",
    "affiche": "img/cubics-affiche.webp",
    "fond": "img/cubics-fond.webp",
    "logo": "img/cubics-titre.webp",
@@ -21,19 +21,19 @@
    "ordre": 1,
    "creation": "Tonio Cocco",
    "technique": "Animation 3D en voxels",
-   "motscles": "Tonio Maylis sorcière",
-   "annonce": "video/cubics-annonce.mp4",
-   "annonceImg": "img/cubics-annonce.webp",
+   "motscles": "Tonio Maylis sorcière Gédéon Josiane poule maire village fantôme",
+   "annonce": "video/cubics-ba-v2.mp4",
+   "annonceImg": "img/cubics-ba-v2.webp",
    "boucleMobile": "video/cubics-boucle-mobile.mp4",
-   "annonceSt": "video/st/annonce.vtt",
+   "annonceSt": "video/st/cubics-ba.vtt",
    "note": [
     "Les Cubics, c'est le tout premier film d'animation que j'ai créé pour cette plateforme.",
     "On ne va pas se mentir, l'histoire n'a pas vraiment de sens. Le but, c'était surtout de tester ce que Claude est capable de faire en animation 3D.",
     "J'ai donc surtout travaillé le graphisme et ajouté les voix, et c'est ce qui m'a pris le plus de temps. Pour le script, je suis resté sur quelque chose d'assez simple, histoire de faire un premier jet. Une sorcière, un diamant, une grenouille : ça suffisait largement."
    ],
    "noteDe": "Tonio Cocco",
-   "annonceLe": "2026-12-23T23:40:00+01:00",
-   "annonceHls": "video/ba/index.m3u8",
+   "annonceLe": "2026-12-25T09:09:00+01:00",
+   "annonceHls": "video/cubics-ba-v2/index.m3u8",
    "cadre": "76%"
   },
   {

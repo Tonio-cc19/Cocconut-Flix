@@ -159,7 +159,7 @@ const JN=45*864e5;
 function nouvelles(){const o=[],t=Date.now(),ok=d=>d&&d<=t&&t-d<JN;for(const s of live()){for(const e of eps(s.id)){const d=Date.parse(e.le);if(playable(e)&&ok(d))o.push({k:'e-'+e.id,le:d,s,e,type:(s.type||'Série')!=='Série'?'Nouveau film':(e.n||1)===1?'Nouvelle série':'Nouvel épisode',titre:e.titre,img:media(e.vignette)||media(s.fond),voir:()=>play(e.id)})}
     const a=Date.parse(s.annonceLe);if(media(s.annonce)&&ok(a))o.push({k:'a-'+s.id,le:a,s,type:nomBA(s),titre:avenir(s)?s.titre:nomBA(s),img:media(s.annonceImg)||media(s.fond),voir:()=>play('ba-'+s.id)})}
   return o.map(x=>({...x,neuf:estNeuf(x.k)})).sort((a,b)=>b.le-a.le)}
-function estNeuf(k){if(st.vus[k])return false;const id=k.slice(2),t=Date.now();if(k[0]==='e'){const e=D.episodes.find(x=>x.id===id),d=Date.parse(e?.le);return!!d&&d<=t&&t-d<JN&&playable(e)&&!st.prog[id]}const s=serie(id),d=Date.parse(s?.annonceLe);return!!d&&d<=t&&t-d<JN&&!st.ba[id]}
+function estNeuf(k){const id=k.slice(2),t=Date.now();if(st.vus[k]&&!(k[0]==='a'&&st.vus[k]<Date.parse(serie(id)?.annonceLe)))return false;if(k[0]==='e'){const e=D.episodes.find(x=>x.id===id),d=Date.parse(e?.le);return!!d&&d<=t&&t-d<JN&&playable(e)&&!st.prog[id]}const s=serie(id),d=Date.parse(s?.annonceLe);return!!d&&d<=t&&t-d<JN&&!(st.ba[id]?.at>=d)}
 const neufDe=s=>[...eps(s.id).map(e=>'e-'+e.id),'a-'+s.id].filter(estNeuf);
 const marquer=K=>{if(!K.length)return;const t=Date.now();for(const k of K)st.vus[k]=t;saveState()};
 const quand=d=>{const j=Math.round((new Date().setHours(0,0,0,0)-new Date(d).setHours(0,0,0,0))/864e5);return j<=0?"Aujourd'hui":j===1?'Hier':j<7?'Il y a '+j+' jours':j<14?'La semaine dernière':'Il y a '+Math.round(j/7)+' semaines'};
