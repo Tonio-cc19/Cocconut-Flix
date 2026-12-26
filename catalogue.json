@@ -99,7 +99,11 @@
    "generiqueHls": "video/kizuna-generique/index.m3u8",
    "generiqueImg": "img/kizuna-ge2.webp",
    "ajout": "2026-12-25T05:52:00+01:00",
-   "generiqueLe": "2026-12-25T08:00:00+01:00"
+   "generiqueLe": "2026-12-25T08:00:00+01:00",
+   "generique2": "video/kizuna-generique-2.mp4",
+   "generique2Hls": "video/kizuna-generique-2/index.m3u8",
+   "generique2Img": "img/kizuna-ge-2.webp",
+   "generique2Le": "2026-12-27T00:37:00+01:00"
   }
  ],
  "episodes": [
