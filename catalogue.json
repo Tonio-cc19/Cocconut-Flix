@@ -121,7 +121,13 @@
    "creation": "Tonio Cocco",
    "technique": "Animation 3D",
    "motscles": "Pim Bako kangourou capybara zoo hiver triste sans parole film",
-   "cadre": "46%"
+   "cadre": "46%",
+   "boucle": "video/pim-bako-couv.mp4",
+   "boucleMobile": "video/pim-bako-couv-mobile.mp4",
+   "annonce": "video/pim-bako-ba.mp4",
+   "annonceHls": "video/pim-bako-ba/index.m3u8",
+   "annonceImg": "img/pim-bako-ba.webp",
+   "annonceLe": "2026-12-29T18:20:00+01:00"
   }
  ],
  "episodes": [
