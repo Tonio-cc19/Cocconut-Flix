@@ -100,6 +100,28 @@
    "generique2Hls": "video/kizuna-generique-3/index.m3u8",
    "generique2Img": "img/kizuna-ge-3.webp",
    "generique2Le": "2026-12-27T01:28:00+01:00"
+  },
+  {
+   "id": "pim-et-bako",
+   "titre": "Pim & Bako",
+   "type": "Court métrage",
+   "annee": "2026",
+   "genres": [
+    "Drame",
+    "Émotion"
+   ],
+   "accroche": "Un vieux capybara solitaire, un bébé kangourou, et un hiver qui change tout.",
+   "synopsis": "Dans un petit zoo usé par les années, Bako, un vieux capybara, vit seul dans son abri. Un soir d'hiver, le gardien y dépose un sac : dedans, il y a Pim, un bébé kangourou. Un film sans aucune parole, porté par les bruits et la musique.",
+   "affiche": "img/pim-bako-affiche.webp",
+   "titreSurAffiche": true,
+   "fond": "img/pim-bako-fond.webp",
+   "logo": "img/pim-bako-titre.webp",
+   "statut": "enligne",
+   "ordre": 4,
+   "creation": "Tonio Cocco",
+   "technique": "Animation 3D",
+   "motscles": "Pim Bako kangourou capybara zoo hiver triste sans parole film",
+   "cadre": "46%"
   }
  ],
  "episodes": [
@@ -164,6 +186,19 @@
    "st": "video/st/cappuccino.vtt",
    "le": "2026-12-25T06:57:00+01:00",
    "hls": "https://tonio-cc19.github.io/cocconut-videos/cappuccino-film/index.m3u8"
+  },
+  {
+   "id": "pim-et-bako-film",
+   "serie": "pim-et-bako",
+   "saison": 1,
+   "n": 1,
+   "titre": "Pim & Bako",
+   "synopsis": "Bako a toujours dormi seul sous sa lampe. Pim, lui, vient d'arriver et n'a plus personne. Au fil des saisons, ces deux-là vont apprendre à compter l'un sur l'autre.",
+   "duree": 480,
+   "statut": "enligne",
+   "vignette": "img/pim-bako-film.webp",
+   "video": "video/pim-et-bako.mp4",
+   "le": "2026-12-29T17:55:00+01:00"
   }
  ],
  "avatars": []
